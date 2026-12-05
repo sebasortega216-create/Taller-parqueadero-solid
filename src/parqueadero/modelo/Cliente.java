@@ -17,6 +17,10 @@ public class Cliente {
         totalPagado = totalPagado + valor;
     }
 
+    public boolean esMensualidad() {
+        return false;
+    }
+
     public String getNombre() {
         return nombre;
     }

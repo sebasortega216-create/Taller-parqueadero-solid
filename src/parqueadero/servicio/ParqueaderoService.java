@@ -3,7 +3,6 @@ package parqueadero.servicio;
 import java.time.LocalDateTime;
 
 import parqueadero.modelo.Cliente;
-import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Registro;
 import parqueadero.modelo.Vehiculo;
 import parqueadero.notificacion.NotificadorCorreo;
@@ -58,7 +57,7 @@ public class ParqueaderoService {
             return;
         }
 
-        boolean mensualidad = registro.cliente instanceof ClienteMensualidad;
+        boolean mensualidad = registro.cliente.esMensualidad();
         if (!mensualidad) {
             registro.cliente.pagar(pago.valorFinal());
         }

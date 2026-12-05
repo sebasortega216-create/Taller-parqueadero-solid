@@ -4,7 +4,6 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 
 import parqueadero.modelo.Cliente;
-import parqueadero.modelo.ClienteMensualidad;
 
 public class CalculadorTarifa {
 
@@ -24,7 +23,7 @@ public class CalculadorTarifa {
             valor = valor - (valor * 0.10);
         }
 
-        if (cliente instanceof ClienteMensualidad) {
+        if (cliente.esMensualidad()) {
             valor = 0;
         }
 
