@@ -2,7 +2,6 @@ package parqueadero.servicio;
 
 import java.time.LocalDateTime;
 
-import parqueadero.modelo.Bicicleta;
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Registro;
@@ -22,30 +21,9 @@ public class ParqueaderoService {
     private ServicioNotificaciones notificaciones = new ServicioNotificaciones(notificador);
 
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
-        String identificador;
-        if (vehiculo instanceof Bicicleta) {
-            identificador = ((Bicicleta) vehiculo).getCodigoFicha();
-        } else {
-            identificador = vehiculo.getPlaca();
-        }
+        String identificador = vehiculo.getIdentificador();
 
-        int cupos;
-        switch (vehiculo.getTipo()) {
-            case "CARRO":
-                cupos = 2;
-                break;
-            case "MOTO":
-                cupos = 3;
-                break;
-            case "BICICLETA":
-                cupos = 5;
-                break;
-            default:
-                System.out.println("Tipo de vehiculo no soportado: " + vehiculo.getTipo());
-                return;
-        }
-
-        if (repositorio.contarActivosPorTipo(vehiculo.getTipo()) >= cupos) {
+        if (repositorio.contarActivosPorTipo(vehiculo.getTipo()) >= vehiculo.getCupos()) {
             System.out.println("No hay cupo para " + vehiculo.getTipo() + " (" + identificador + ")");
             System.out.println();
             return;
@@ -54,6 +32,8 @@ public class ParqueaderoService {
         Registro registro = new Registro();
         registro.identificador = identificador;
         registro.tipo = vehiculo.getTipo();
+        registro.nombrePlural = vehiculo.getNombrePlural();
+        registro.tarifaPorHora = vehiculo.getTarifaPorHora();
         registro.cliente = cliente;
         registro.horaEntrada = hora;
         registro.activo = true;
@@ -71,7 +51,7 @@ public class ParqueaderoService {
         }
 
         long horas = calculadorTarifa.horas(registro.horaEntrada, hora);
-        double valor = calculadorTarifa.calcular(registro.tipo, horas, registro.cliente);
+        double valor = calculadorTarifa.calcular(registro.tarifaPorHora, horas, registro.cliente);
 
         ResultadoPago pago = caja.registrar(medioPago, valor);
         if (!pago.valido()) {

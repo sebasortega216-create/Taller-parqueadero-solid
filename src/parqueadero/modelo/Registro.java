@@ -6,6 +6,8 @@ public class Registro {
 
     public String identificador;
     public String tipo;
+    public String nombrePlural;
+    public double tarifaPorHora;
     public Cliente cliente;
     public LocalDateTime horaEntrada;
     public LocalDateTime horaSalida;

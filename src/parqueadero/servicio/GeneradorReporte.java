@@ -1,34 +1,45 @@
 package parqueadero.servicio;
 
+import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import parqueadero.modelo.Registro;
 
 public class GeneradorReporte {
 
+    private List<String> nombresReporte = Arrays.asList("Carros", "Motos", "Bicicletas");
+
     public void generar(List<Registro> registros) {
-        int carros = 0;
-        int motos = 0;
-        int bicicletas = 0;
+        Map<String, Integer> cantidades = new LinkedHashMap<>();
+        for (String nombre : nombresReporte) {
+            cantidades.put(nombre, 0);
+        }
+
         double ingresos = 0;
         for (Registro r : registros) {
-            if (r.tipo.equals("CARRO")) {
-                carros++;
-            } else if (r.tipo.equals("MOTO")) {
-                motos++;
-            } else if (r.tipo.equals("BICICLETA")) {
-                bicicletas++;
-            }
+            cantidades.put(r.nombrePlural, cantidades.getOrDefault(r.nombrePlural, 0) + 1);
             if (!r.activo) {
                 ingresos = ingresos + r.valor;
             }
         }
+
         System.out.println("====== REPORTE MENSUAL =======");
-        System.out.println("Carros:     " + carros);
-        System.out.println("Motos:      " + motos);
-        System.out.println("Bicicletas: " + bicicletas);
+        for (String nombre : nombresReporte) {
+            System.out.println(nombre + ": " + espacios(nombre) + cantidades.getOrDefault(nombre, 0));
+        }
         System.out.println("Ingresos:   " + FormatoDinero.monto(ingresos));
         System.out.println("==============================");
         System.out.println();
+    }
+
+    private String espacios(String nombre) {
+        int maximo = 10;
+        StringBuilder espacios = new StringBuilder();
+        for (int i = nombre.length(); i < maximo; i++) {
+            espacios.append(" ");
+        }
+        return espacios.toString();
     }
 }
