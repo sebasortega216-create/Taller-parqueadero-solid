@@ -8,9 +8,9 @@ import parqueadero.modelo.Registro;
 
 public class ServicioNotificaciones {
 
-    private NotificadorCorreo notificador;
+    private Notificador notificador;
 
-    public ServicioNotificaciones(NotificadorCorreo notificador) {
+    public ServicioNotificaciones(Notificador notificador) {
         this.notificador = notificador;
     }
 

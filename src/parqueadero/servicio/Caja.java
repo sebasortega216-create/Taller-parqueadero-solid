@@ -10,15 +10,11 @@ public class Caja {
     private List<MedioPago> mediosEnOrden = new ArrayList<>();
     private Map<String, MedioPago> mediosPorNombre = new LinkedHashMap<>();
 
-    public Caja() {
-        registrarMedio(new PagoEfectivo());
-        registrarMedio(new PagoTarjeta());
-        registrarMedio(new PagoNequi());
-    }
-
-    private void registrarMedio(MedioPago medioPago) {
-        mediosEnOrden.add(medioPago);
-        mediosPorNombre.put(medioPago.nombre(), medioPago);
+    public Caja(List<MedioPago> medios) {
+        for (MedioPago medioPago : medios) {
+            mediosEnOrden.add(medioPago);
+            mediosPorNombre.put(medioPago.nombre(), medioPago);
+        }
     }
 
     public ResultadoPago registrar(String nombreMedio, double valor) {
@@ -37,14 +33,23 @@ public class Caja {
             total = total + medioPago.getTotal();
         }
         System.out.println("======= CIERRE DE CAJA =======");
-        System.out.println("Efectivo: " + FormatoDinero.monto(mediosPorNombre.get("EFECTIVO").getTotal()));
-        System.out.println("Tarjeta:  " + FormatoDinero.monto(mediosPorNombre.get("TARJETA").getTotal()));
-        System.out.println("Nequi:    " + FormatoDinero.monto(mediosPorNombre.get("NEQUI").getTotal()));
+        for (MedioPago medioPago : mediosEnOrden) {
+            System.out.println(medioPago.etiqueta() + ":" + espacios(medioPago.etiqueta()) + FormatoDinero.monto(medioPago.getTotal()));
+        }
         System.out.println("Total:    " + FormatoDinero.monto(total));
         System.out.println("==============================");
         System.out.println();
         for (MedioPago medioPago : mediosEnOrden) {
             medioPago.reiniciar();
         }
+    }
+
+    private String espacios(String etiqueta) {
+        int maximo = 9;
+        StringBuilder espacios = new StringBuilder();
+        for (int i = etiqueta.length(); i < maximo; i++) {
+            espacios.append(" ");
+        }
+        return espacios.toString();
     }
 }

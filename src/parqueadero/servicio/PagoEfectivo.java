@@ -10,6 +10,11 @@ public class PagoEfectivo implements MedioPago {
     }
 
     @Override
+    public String etiqueta() {
+        return "Efectivo";
+    }
+
+    @Override
     public ResultadoPago cobrar(double valor) {
         total = total + valor;
         return new ResultadoPago(valor, "", true);

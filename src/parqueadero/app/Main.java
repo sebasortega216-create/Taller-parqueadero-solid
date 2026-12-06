@@ -1,20 +1,41 @@
 package parqueadero.app;
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
 
 import parqueadero.modelo.Bicicleta;
 import parqueadero.modelo.Carro;
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.ClienteMensualidad;
 import parqueadero.modelo.Moto;
+import parqueadero.notificacion.Notificador;
+import parqueadero.notificacion.NotificadorCorreo;
+import parqueadero.notificacion.ServicioNotificaciones;
+import parqueadero.repositorio.RepositorioMemoria;
+import parqueadero.repositorio.RepositorioVehiculos;
 import parqueadero.roles.Administrador;
 import parqueadero.roles.Taquillero;
+import parqueadero.servicio.Caja;
+import parqueadero.servicio.CalculadorTarifa;
+import parqueadero.servicio.GeneradorReporte;
+import parqueadero.servicio.ImpresoraTiquetes;
+import parqueadero.servicio.PagoEfectivo;
+import parqueadero.servicio.PagoNequi;
+import parqueadero.servicio.PagoTarjeta;
 import parqueadero.servicio.ParqueaderoService;
 
 public class Main {
 
     public static void main(String[] args) {
-        ParqueaderoService servicio = new ParqueaderoService();
+        RepositorioVehiculos repositorio = new RepositorioMemoria();
+        Notificador notificador = new NotificadorCorreo();
+        CalculadorTarifa calculadorTarifa = new CalculadorTarifa();
+        Caja caja = new Caja(Arrays.asList(new PagoEfectivo(), new PagoTarjeta(), new PagoNequi()));
+        ImpresoraTiquetes impresora = new ImpresoraTiquetes();
+        GeneradorReporte generadorReporte = new GeneradorReporte(Arrays.asList("Carros", "Motos", "Bicicletas"));
+        ServicioNotificaciones notificaciones = new ServicioNotificaciones(notificador);
+        ParqueaderoService servicio = new ParqueaderoService(repositorio, calculadorTarifa, caja, impresora,
+                generadorReporte, notificaciones);
         Taquillero taquillero = new Taquillero("Pedro", servicio);
         Administrador administrador = new Administrador("Laura", servicio);
 

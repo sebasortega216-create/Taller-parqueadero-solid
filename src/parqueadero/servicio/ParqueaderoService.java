@@ -5,19 +5,27 @@ import java.time.LocalDateTime;
 import parqueadero.modelo.Cliente;
 import parqueadero.modelo.Registro;
 import parqueadero.modelo.Vehiculo;
-import parqueadero.notificacion.NotificadorCorreo;
 import parqueadero.notificacion.ServicioNotificaciones;
-import parqueadero.repositorio.RepositorioMemoria;
+import parqueadero.repositorio.RepositorioVehiculos;
 
 public class ParqueaderoService {
 
-    private RepositorioMemoria repositorio = new RepositorioMemoria();
-    private NotificadorCorreo notificador = new NotificadorCorreo();
-    private CalculadorTarifa calculadorTarifa = new CalculadorTarifa();
-    private Caja caja = new Caja();
-    private ImpresoraTiquetes impresora = new ImpresoraTiquetes();
-    private GeneradorReporte generadorReporte = new GeneradorReporte();
-    private ServicioNotificaciones notificaciones = new ServicioNotificaciones(notificador);
+    private RepositorioVehiculos repositorio;
+    private CalculadorTarifa calculadorTarifa;
+    private Caja caja;
+    private ImpresoraTiquetes impresora;
+    private GeneradorReporte generadorReporte;
+    private ServicioNotificaciones notificaciones;
+
+    public ParqueaderoService(RepositorioVehiculos repositorio, CalculadorTarifa calculadorTarifa, Caja caja,
+            ImpresoraTiquetes impresora, GeneradorReporte generadorReporte, ServicioNotificaciones notificaciones) {
+        this.repositorio = repositorio;
+        this.calculadorTarifa = calculadorTarifa;
+        this.caja = caja;
+        this.impresora = impresora;
+        this.generadorReporte = generadorReporte;
+        this.notificaciones = notificaciones;
+    }
 
     public void registrarEntrada(Vehiculo vehiculo, Cliente cliente, LocalDateTime hora) {
         String identificador = vehiculo.getIdentificador();

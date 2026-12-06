@@ -10,6 +10,11 @@ public class PagoTarjeta implements MedioPago {
     }
 
     @Override
+    public String etiqueta() {
+        return "Tarjeta";
+    }
+
+    @Override
     public ResultadoPago cobrar(double valor) {
         double valorFinal = valor + (valor * 0.03);
         total = total + valorFinal;

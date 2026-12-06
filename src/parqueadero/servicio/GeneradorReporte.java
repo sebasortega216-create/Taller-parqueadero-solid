@@ -1,6 +1,5 @@
 package parqueadero.servicio;
 
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,7 +8,11 @@ import parqueadero.modelo.Registro;
 
 public class GeneradorReporte {
 
-    private List<String> nombresReporte = Arrays.asList("Carros", "Motos", "Bicicletas");
+    private List<String> nombresReporte;
+
+    public GeneradorReporte(List<String> nombresReporte) {
+        this.nombresReporte = nombresReporte;
+    }
 
     public void generar(List<Registro> registros) {
         Map<String, Integer> cantidades = new LinkedHashMap<>();

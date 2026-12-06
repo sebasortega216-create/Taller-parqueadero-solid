@@ -3,7 +3,7 @@ package parqueadero.servicio;
 public class PagoNequi implements MedioPago {
 
     private double total = 0;
-    private int consecutivo = 1000;
+    private int consecutivo = 1001;
 
     @Override
     public String nombre() {
@@ -11,9 +11,14 @@ public class PagoNequi implements MedioPago {
     }
 
     @Override
+    public String etiqueta() {
+        return "Nequi";
+    }
+
+    @Override
     public ResultadoPago cobrar(double valor) {
-        consecutivo++;
         String referencia = "NEQUI-" + consecutivo;
+        consecutivo = consecutivo + 1;
         total = total + valor;
         return new ResultadoPago(valor, referencia, true);
     }
@@ -26,6 +31,5 @@ public class PagoNequi implements MedioPago {
     @Override
     public void reiniciar() {
         total = 0;
-        consecutivo = 1000;
     }
 }
