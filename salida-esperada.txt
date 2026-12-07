@@ -1,4 +1,4 @@
-==============================
+﻿==============================
      PARQUEADERO EL PARQUE
       TIQUETE DE ENTRADA
 ==============================
@@ -35,6 +35,15 @@ Entrada:  09:00
 ==============================
 
 No hay cupo para CARRO (GHI789)
+
+==============================
+     PARQUEADERO EL PARQUE
+      TIQUETE DE ENTRADA
+==============================
+Vehiculo: CAMIONETA JKL321
+Cliente:  Jorge Perez
+Entrada:  13:00
+==============================
 
 ==============================
      PARQUEADERO EL PARQUE
@@ -93,20 +102,36 @@ Pago:     EFECTIVO
 [CORREO] Para: marta@correo.com | Asunto: Salida registrada
          Su vehiculo DEF456 salio a las 17:00.
 
+==============================
+     PARQUEADERO EL PARQUE
+      TIQUETE DE SALIDA
+==============================
+Vehiculo: CAMIONETA JKL321
+Cliente:  Jorge Perez
+Entrada:  13:00
+Salida:   15:30
+Tiempo:   3 h
+Valor:    $15.000
+Pago:     DAVIPLATA
+Ref.:     DAVIPLATA-2001
+==============================
+
 No se encontro el vehiculo ZZZ000
 
 ======= CIERRE DE CAJA =======
 Efectivo: $12.000
 Tarjeta:  $1.854
 Nequi:    $1.800
-Total:    $15.654
+Daviplata:$15.000
+Total:    $30.654
 ==============================
 
 ====== REPORTE MENSUAL =======
 Carros:     2
 Motos:      1
 Bicicletas: 1
-Ingresos:   $15.654
+Camionetas: 1
+Ingresos:   $30.654
 ==============================
 
 [CORREO] Para: ana@correo.com | Asunto: Promocion
